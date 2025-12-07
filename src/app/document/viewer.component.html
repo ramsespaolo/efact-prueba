@@ -1,0 +1,34 @@
+<div class="viewer-layout">
+  <h2>Visor de Documentos EFACT</h2>
+
+  <div class="controls-bar">
+    <button [class.active]="currentView === 'pdf'" (click)="loadPdf()">
+      Documento
+    </button>
+    
+    
+
+    <div class="download-group">
+      <button class="pdf-btn" (click)="downloadFile('pdf')" [disabled]="isDownloading">PDF</button>
+      <button class="xml-btn" (click)="downloadFile('xml')" [disabled]="isDownloading">XML</button>
+      <button class="cdr-btn" (click)="downloadFile('cdr')" [disabled]="isDownloading">CDR</button>
+      
+      <span *ngIf="isDownloading" class="download-spinner"> Descargando...</span>
+      
+      <button class="logout-btn" (click)="logout()">Salir</button>
+    </div>
+  </div>
+
+  <div class="content-area">
+    <div *ngIf="loading" class="loading-indicator"></div>
+    <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+    <div *ngIf="currentView === 'pdf' && !loading" class="pdf-container">
+      <iframe [src]="pdfUrl" title="Documento"></iframe>
+    </div>
+
+    <div *ngIf="currentView === 'xml' || currentView === 'cdr'" class="xml-cdr-container">
+      <pre>{{ currentView === 'xml' ? xmlContent : cdrContent }}</pre>
+    </div>
+  </div>
+</div>

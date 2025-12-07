@@ -64,7 +64,8 @@
               "buildTarget": "efact-viewer:build:production"
             },
             "development": {
-              "buildTarget": "efact-viewer:build:development"
+              "buildTarget": "efact-viewer:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

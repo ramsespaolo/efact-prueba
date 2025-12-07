@@ -1,0 +1,161 @@
+/* src/app/document/viewer/viewer.component.css */
+
+/* Contenedor principal y centrado del visor */
+.viewer-layout {
+    max-width: 1200px;
+    margin: 20px auto; /* Centra el visor en la página */
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+}
+
+.viewer-layout h2 {
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+
+/* ---------------------------------------------------- */
+/* BARRA DE CONTROLES SUPERIOR (Diseño de tabs y botones de descarga) */
+/* ---------------------------------------------------- */
+.controls-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 2px solid #007bff; /* Línea de separación azul */
+    margin-bottom: 20px;
+}
+
+.controls-bar button {
+    padding: 8px 15px;
+    border: none;
+    background-color: #f0f0f0;
+    color: #333;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.controls-bar button:hover {
+    background-color: #e2e6ea;
+}
+
+/* Estilo para los botones activos (tabs: Documento, XML, CDR) */
+.controls-bar button.active {
+    background-color: #007bff; /* Azul para el tab activo */
+    color: white;
+    font-weight: bold;
+}
+
+/* Grupo de botones de descarga, alineado a la derecha */
+.download-group {
+    display: inline-flex;
+    margin-left: auto; /* Mueve este grupo a la derecha */
+    gap: 8px;
+    align-items: center;
+}
+
+/* Estilo para los botones de DESCARGA */
+.download-group button {
+    padding: 6px 12px;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: white;
+    border-radius: 4px;
+}
+
+/* Colores específicos de los botones de descarga (Rojo, Verde, Azul) */
+.download-group .pdf-btn {
+    background-color: #dc3545; /* Rojo */
+}
+.download-group .xml-btn {
+    background-color: #28a745; /* Verde */
+}
+.download-group .cdr-btn {
+    background-color: #007bff; /* Azul */
+}
+
+.download-group button:hover:not(:disabled) {
+    opacity: 0.85;
+}
+
+.download-group button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Botón de Logout, separado de los botones de descarga */
+.logout-btn {
+    margin-left: 20px;
+    background-color: #6c757d;
+    color: white;
+}
+
+/* Indicador de descarga */
+.download-spinner {
+    margin-left: 10px;
+    font-weight: bold;
+    color: #007bff;
+}
+
+/* ---------------------------------------------------- */
+/* ÁREA DE VISUALIZACIÓN DEL CONTENIDO */
+/* ---------------------------------------------------- */
+.content-area {
+    margin-top: 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* Contenedor del PDF (Iframe) */
+.pdf-container {
+    min-height: 800px;
+}
+
+.pdf-container iframe {
+    display: block;
+    width: 100%;
+    height: 800px; 
+    border: none;
+}
+
+/* Visor de XML/Texto (Para mostrar el código fuente) */
+.xml-cdr-container {
+    background-color: #272822; /* Fondo oscuro similar a un editor de código */
+    color: #f8f8f2;
+    padding: 15px;
+    overflow: auto;
+    max-height: 800px;
+}
+
+.xml-cdr-container pre {
+    white-space: pre-wrap;
+    word-break: break-all;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Mensajes de estado (Carga/Error) */
+.loading-indicator {
+    padding: 20px;
+    text-align: center;
+    font-size: 1.2em;
+    color: #007bff;
+}
+
+.error-message {
+    padding: 15px;
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    margin-top: 15px;
+    border-radius: 4px;
+    text-align: center;
+}
